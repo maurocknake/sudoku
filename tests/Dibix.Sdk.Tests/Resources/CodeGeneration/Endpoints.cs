@@ -244,7 +244,7 @@ namespace Dibix.Sdk.Tests.Business
     {
         public override void Configure(IHttpApiDiscoveryContext context)
         {
-            base.RegisterController("GenericEndpoint", x => 
+            base.RegisterController("GenericEndpoint", x =>
             {
                 x.AddAction(ReflectionHttpActionTarget.Create(typeof(Dibix.Sdk.Tests.Data.TestAccessor), nameof(Dibix.Sdk.Tests.Data.TestAccessor.MultiConcreteResult)), y =>
                 {
@@ -301,7 +301,7 @@ namespace Dibix.Sdk.Tests.Business
                 {
                     y.Method = HttpApiMethod.Delete;
                     y.BodyContract = typeof(Dibix.Sdk.Tests.DomainModel.AnotherInputContract);
-                    y.ResolveParameterFromSource("ids", "BODY", "SomeIds", z => 
+                    y.ResolveParameterFromSource("ids", "BODY", "SomeIds", z =>
                     {
                         z.ResolveParameterFromSource("name", "ITEM", "Title");
                     });
