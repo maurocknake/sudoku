@@ -2,7 +2,6 @@
   
   <PropertyGroup>    
     <TargetFramework>net452</TargetFramework>
-    <AssemblyName>Dibix.Tests</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>
