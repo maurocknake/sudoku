@@ -11,11 +11,11 @@ namespace Dibix.Generators.Tests
 {
     internal static class Resource
     {
-        public static string EmbeddedResource => Cache.EmbeddedResource.Value;
+        public static string SomeText => Cache.SomeText.Value;
 
         private static class Cache
         {
-            public static readonly global::System.Lazy<string> EmbeddedResource = new global::System.Lazy<string>(() => ResourceUtility.GetEmbeddedResourceContent("EmbeddedResourcePath"));
+            public static readonly global::System.Lazy<string> SomeText = new global::System.Lazy<string>(() => ResourceUtility.GetEmbeddedResourceContent("SomeText"));
         }
 
         private static class ResourceUtility
