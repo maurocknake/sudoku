@@ -14,17 +14,17 @@ IDictionary<string, string> overrides = new Dictionary<string, string>
   , { "Procedure", "dbx*" }
   , { "Type",      "dbx*" }
 };
-foreach	(KeyValuePair<string, string> @override in overrides)
-	namingConventionType.GetField(@override.Key, BindingFlags.Public | BindingFlags.Static).SetValue(null, @override.Value);
+foreach (KeyValuePair<string, string> @override in overrides)
+    namingConventionType.GetField(@override.Key, BindingFlags.Public | BindingFlags.Static).SetValue(null, @override.Value);
 
-string output = SqlAccessorGenerator.FromVisualStudio(this.Host, (IServiceProvider)this.Host)
-                                    .AddSource("Dibix.Sdk.Tests.Database", x => 
-                                    {
-										x.SelectFolder("CodeAnalysis", "dbx_codeanalysis_error_003", "dbx_codeanalysis_error_006")
-										 .SelectParser<SqlStoredProcedureParser>();
-									})
-                                    .SelectOutputWriter<SqlDaoWriter>()
-                                    .Generate();
+string output = SqlAccessorGeneratorBuilder.FromVisualStudio(this.Host, (IServiceProvider)this.Host)
+                                           .AddSource("Dibix.Sdk.Tests.Database", x => 
+                                           {
+                                               x.SelectFolder("CodeAnalysis", "dbx_codeanalysis_error_003", "dbx_codeanalysis_error_006")
+                                                .SelectParser<SqlStoredProcedureParser>();
+                                           })
+                                           .SelectOutputWriter<SqlDaoWriter>()
+                                           .Generate();
 Write(output);
 
 #>
