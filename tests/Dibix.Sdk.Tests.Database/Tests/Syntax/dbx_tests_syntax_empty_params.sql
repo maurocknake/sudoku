@@ -4,7 +4,7 @@ CREATE PROCEDURE [dbo].[dbx_tests_syntax_empty_params]
   , @b NVARCHAR(50)
   , @c UNIQUEIDENTIFIER NULL
   , /* @Obfuscate */ @password NVARCHAR(128)
-  , @ids [dbo].[dbx_codeanalysis_udt_generic] READONLY
+  , @ids [dbo].[dbx_codeanalysis_udt_int] READONLY
   , @d NVARCHAR(50) NULL = NULL
   , @e BIT = 1
   , /* @ClrType Direction */ @f INT NULL = NULL
