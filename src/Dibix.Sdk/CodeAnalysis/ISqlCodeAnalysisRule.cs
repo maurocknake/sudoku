@@ -1,5 +1,6 @@
 using System.Collections.Generic;
-using Microsoft.SqlServer.Dac.CodeAnalysis;
+using Microsoft.SqlServer.Dac.Model;
+using Microsoft.SqlServer.TransactSql.ScriptDom;
 
 namespace Dibix.Sdk.CodeAnalysis
 {
@@ -7,6 +8,6 @@ namespace Dibix.Sdk.CodeAnalysis
     {
         int Id { get; }
 
-        IEnumerable<SqlRuleProblem> Analyze(SqlRuleExecutionContext context);
+        IEnumerable<SqlCodeAnalysisError> Analyze(TSqlObject modelElement, TSqlFragment scriptFragment);
     }
 }
